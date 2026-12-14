@@ -44,7 +44,32 @@ def xem_gio_hang():
 
 
 def thanh_toan(tien_khach_dua):
-    pass
+    if not gio_hang:
+        return -1
+
+    tong_tien = xem_gio_hang()
+    tien_phai_tra = tong_tien + PHI_DONG_GOI
+
+    if tien_khach_dua < tien_phai_tra:
+        return -1
+
+    for ma_mon, so_luong in gio_hang.items():
+        for m in mon:
+            if m["ma"] == ma_mon:
+                if so_luong > m["con_lai"]:
+                    return -1
+
+    tien_thua = tien_khach_dua - tien_phai_tra
+
+    for ma_mon, so_luong in gio_hang.items():
+        for m in mon:
+            if m["ma"] == ma_mon:
+                m["con_lai"] -= so_luong
+                break
+
+    gio_hang.clear()
+
+    return tien_thua
 
 
 if __name__ == "__main__":
